@@ -4,9 +4,11 @@ A tool that helps contact centre staff sort customer complaints and answer them.
 
 ![Trev's worklist, with one complaint open and a drafted reply waiting for approval](docs/trev.jpg)
 
+*Our team's cover image.*
+
 ## The problem
 
-Northwind is a made up electricity and water company with 1,599 open complaints. Staff look things up on four screens to answer one call, and 77% of complaints miss their deadline.
+Northwind is a made up electricity and water company with more than 1,500 open complaints. Staff look things up on four screens to answer one call, and 77% of all complaints miss their deadline.
 
 ## What Trev does
 
