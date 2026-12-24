@@ -1,14 +1,56 @@
-# Northwind Complaint Triage Desk (Hack the Hill III)
+# Trev: complaint triage desk
 
-Team project from Hack the Hill III (CGI challenge), built in 38 hours. It is a tool for contact centre staff at a simulated utility, Northwind. It sorts every complaint by type and urgency, pulls the case history from five simulated company systems onto one screen, and drafts a reply that staff approve before anything is sent. An AI off switch runs the same steps on fixed rules.
+A tool that helps contact centre staff sort customer complaints and answer them. Our team built it in 38 hours at Hack the Hill III, for the CGI challenge.
 
-This is my copy of the team repository, [hashirjamal/hackthehill-cgi-track](https://github.com/hashirjamal/hackthehill-cgi-track), where the full commit history lives. `TEAM_BRIEF.md` explains the problem and the plan. All Northwind data is simulated challenge data.
+![Trev's worklist, with one complaint open and a drafted reply waiting for approval](docs/trev.jpg)
 
-The team's setup notes follow.
+## The problem
+
+Northwind is a made up electricity and water company with 1,599 open complaints. Staff look things up on four screens to answer one call, and 77% of complaints miss their deadline.
+
+## What Trev does
+
+1. **Sorts** every complaint by type and urgency, using a small model that runs on our own machine.
+2. **Sends** it to the right team, with the most urgent at the top of the list.
+3. **Gathers** the customer's history from five company systems onto one page, and shows where each fact came from.
+4. **Drafts** a reply for staff to check. Nothing is sent automatically.
+
+An **AI off** switch runs the same steps on fixed rules, so staff still get a result without AI.
+
+## Built with
+
+Python, FastAPI, SQL (Postgres) and LangChain on the back end. React and TypeScript on the front end. [Laya](https://huggingface.co/convaiinnovations/laya) sorts the complaints, and a local [Ollama](https://ollama.com) model drafts the replies.
+
+## Run it
+
+The back end needs Python 3.10 or newer and a Postgres database:
+
+```bash
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env                    # then set DATABASE_URL
+python -m northwind_systems.generate    # make the simulated company data
+./northwind_systems/run.sh              # start the five simulated systems
+uvicorn app.main:app --reload           # http://localhost:8000/docs
+```
+
+In a second terminal, start the front end:
+
+```bash
+cd frontend
+npm install
+npm run dev                             # http://localhost:5173
+```
+
+Loading the complaint data is covered in [database setup](#database-setup-tiger-data-or-any-postgres). Tests run with `python -m pytest`.
+
+## About this copy
+
+This is a copy of the team repository, [hashirjamal/hackthehill-cgi-track](https://github.com/hashirjamal/hackthehill-cgi-track), and the commit history shows who wrote what. [`TEAM_BRIEF.md`](TEAM_BRIEF.md) explains the problem and the plan. All Northwind data is simulated.
 
 ---
 
-## Setup notes
+## Detailed setup notes
 
 FastAPI + SQLAlchemy backend, connected to Tiger Data (or any Postgres).
 
