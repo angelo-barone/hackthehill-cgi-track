@@ -29,12 +29,16 @@ The back end needs Python 3.10 or newer and a Postgres database:
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 cp .env.example .env                    # then set DATABASE_URL
-python -m northwind_systems.generate    # make the simulated company data
-./northwind_systems/run.sh              # start the five simulated systems
 uvicorn app.main:app --reload           # http://localhost:8000/docs
 ```
 
-In a second terminal, start the front end:
+In a second terminal, start the five simulated company systems. The first run makes their data:
+
+```bash
+./northwind_systems/run.sh
+```
+
+In a third terminal, start the front end:
 
 ```bash
 cd frontend
@@ -42,11 +46,11 @@ npm install
 npm run dev                             # http://localhost:5173
 ```
 
-Loading the complaint data is covered in [database setup](#database-setup-tiger-data-or-any-postgres). Tests run with `python -m pytest`.
+Loading the complaint data is covered in [database setup](#database-setup-tiger-data-or-any-postgres). Drafting with AI needs Ollama running; without it, use the AI off switch. Tests run with `python -m pytest` once `.env` is set.
 
 ## About this copy
 
-This is a copy of the team repository, [hashirjamal/hackthehill-cgi-track](https://github.com/hashirjamal/hackthehill-cgi-track), and the commit history shows who wrote what. [`TEAM_BRIEF.md`](TEAM_BRIEF.md) explains the problem and the plan. All Northwind data is simulated.
+This is a copy of the team repository, [hashirjamal/hackthehill-cgi-track](https://github.com/hashirjamal/hackthehill-cgi-track), where the full commit history lives. [`TEAM_BRIEF.md`](TEAM_BRIEF.md) explains the problem and the plan. All Northwind data is simulated.
 
 ---
 
